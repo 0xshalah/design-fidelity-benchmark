@@ -1,0 +1,156 @@
+# .github/workflows/benchmark.yml
+#
+# Design Fidelity Benchmark — CI Pipeline
+#
+# This workflow runs the complete benchmark pipeline:
+#   1. Install dependencies (root + all experiments)
+#   2. Build and lint all 10 experiments
+#   3. Capture screenshots (Playwright + headless Chromium)
+#   4. Evaluate visual fidelity (pixel-diff + SSIM)
+#   5. Audit token fidelity (DESIGN.md vs implementation)
+#   6. Audit prompt integrity (shared file hashes)
+#   7. Generate per-experiment reports + global dashboard
+#   8. Upload all results as a downloadable artifact
+#
+# Triggers:
+#   - push to main/master
+#   - pull request
+#   - manual dispatch (with optional experiment filter)
+
+name: Design Fidelity Benchmark
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Single experiment to benchmark (or 'all')"
+        required: false
+        default: "all"
+
+env:
+  NODE_VERSION: "20"
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+
+jobs:
+  benchmark:
+    name: Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Setup Node.js ─────────────────────────────────────────────
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            experiments/*/package-lock.json
+
+      # ── 3. Install root dependencies ─────────────────────────────────
+      - name: Install root dependencies
+        run: npm ci
+
+      # ── 4. Install Playwright browsers ───────────────────────────────
+      - name: Install Playwright browsers
+        run: |
+          npx playwright install chromium --with-deps
+
+      # ── 5. Install experiment dependencies ───────────────────────────
+      - name: Install experiment dependencies
+        run: |
+          for dir in experiments/*/; do
+            if [ -f "$dir/package.json" ]; then
+              echo "→ Installing $(basename $dir)"
+              (cd "$dir" && npm ci)
+            fi
+          done
+
+      # ── 6. Lock manifest (if not present) ────────────────────────────
+      - name: Lock shared file manifest
+        run: npx tsx scripts/benchmark.ts lock
+
+      # ── 7. Build all experiments ─────────────────────────────────────
+      - name: Build experiments
+        run: |
+          for dir in experiments/*/; do
+            if [ -f "$dir/package.json" ]; then
+              name=$(basename "$dir")
+              echo "::group::Build $name"
+              (cd "$dir" && npm run build)
+              echo "::endgroup::"
+            fi
+          done
+
+      # ── 8. Lint all experiments ──────────────────────────────────────
+      - name: Lint experiments
+        run: |
+          for dir in experiments/*/; do
+            if [ -f "$dir/package.json" ]; then
+              name=$(basename "$dir")
+              echo "::group::Lint $name"
+              (cd "$dir" && npm run lint)
+              echo "::endgroup::"
+            fi
+          done
+
+      # ── 9. Capture screenshots ───────────────────────────────────────
+      - name: Capture screenshots
+        run: npx tsx scripts/capture-screenshots.ts
+
+      # ── 10. Evaluate visual fidelity ─────────────────────────────────
+      - name: Evaluate visual fidelity
+        run: npx tsx scripts/cli.ts evaluate all
+
+      # ── 11. Token audit ──────────────────────────────────────────────
+      - name: Token audit
+        run: npx tsx scripts/cli.ts token-audit
+
+      # ── 12. Prompt audit ─────────────────────────────────────────────
+      - name: Prompt audit
+        run: npx tsx scripts/cli.ts prompt-audit
+
+      # ── 13. Generate reports ─────────────────────────────────────────
+      - name: Generate reports
+        run: npx tsx scripts/cli.ts report
+
+      # ── 14. Generate dashboard ───────────────────────────────────────
+      - name: Generate dashboard
+        run: npx tsx scripts/cli.ts dashboard
+
+      # ── 15. Upload artifacts ─────────────────────────────────────────
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            results/
+            experiments/*/screenshots/
+            experiments/*/results.json
+          retention-days: 30
+
+      # ── 16. Summary ──────────────────────────────────────────────────
+      - name: Benchmark summary
+        if: always()
+        run: |
+          echo "## Design Fidelity Benchmark Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ -f results/leaderboard.md ]; then
+            cat results/leaderboard.md >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ -f results/evaluation.json ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "### Visual Evaluation" >> $GITHUB_STEP_SUMMARY
+            echo '```json' >> $GITHUB_STEP_SUMMARY
+            cat results/evaluation.json >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          fi

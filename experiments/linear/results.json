@@ -1,0 +1,11 @@
+{
+  "build": true,
+  "lint": true,
+  "copyIntegrity": true,
+  "componentIntegrity": true,
+  "sectionIntegrity": true,
+  "designProvider": "Linear",
+  "timestamp": "2026-07-06 07:53:57",
+  "model": "openai/gpt-4o",
+  "notes": ""
+}

@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #FF385C;
+  --color-primary-hover: #E31C5F;
+  --color-primary-focus: #FF385C;
+  --color-primary-active: #E00B41;
+  --color-primary-subtle: #FFF2F4;
+  --color-primary-disabled: #FFD1DA;
+  --color-ink: #222222;
+  --color-ink-subtle: #6A6A6A;
+  --color-ink-muted: #929292;
+  --color-ink-disabled: #C1C1C1;
+  --color-ink-inverse: #FFFFFF;
+  --color-body: #3F3F3F;
+  --color-muted: #6A6A6A;
+  --color-muted-soft: #929292;
+  --color-hairline: #DDDDDD;
+  --color-hairline-soft: #EBEBEB;
+  --color-hairline-strong: #C1C1C1;
+  --color-border-strong: #C1C1C1;
+  --color-canvas: #FFFFFF;
+  --color-canvas-soft: #F7F7F7;
+  --color-canvas-subtle: #F2F2F2;
+  --color-surface-soft: #F7F7F7;
+  --color-surface-card: #FFFFFF;
+  --color-surface-strong: #F2F2F2;
+  --color-on-primary: #FFFFFF;
+  --color-star-rating: #222222;
+  --color-legal-link: #428BFF;
+  --color-luxe: #460479;
+  --color-plus: #92174D;
+  --color-success: #008A05;
+  --color-success-soft: #E5F9E5;
+  --color-danger: #C13515;
+  --color-danger-soft: #FDECEA;
+  --color-attention: #B54708;
+  --color-attention-soft: #FEF0C8;
+  --shadow-card: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.1) 0 4px 8px;
+  --font-sans: 'Inter', -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

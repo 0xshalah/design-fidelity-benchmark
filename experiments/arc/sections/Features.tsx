@@ -1,0 +1,89 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Columns3, FileText, CalendarDays, BarChart3 } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+
+const features = [
+  {
+    icon: Columns3,
+    title: "Drag-and-drop boards",
+    description:
+      "Move tasks across columns in one click. Customize stages, add labels, and set due dates without leaving the board.",
+  },
+  {
+    icon: FileText,
+    title: "Live docs",
+    description:
+      "Write, edit, and comment together. Every change saves instantly and stays in history.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Timeline view",
+    description:
+      "See how work fits together. Drag to adjust dates and spot blockers before they happen.",
+  },
+  {
+    icon: BarChart3,
+    title: "Built-in reports",
+    description:
+      "Track velocity, burndown, and cycle time. Share charts with one click.",
+  },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: "easeOut" },
+  },
+};
+
+export function Features() {
+  return (
+    <section id="features" className="py-24 bg-canvas-light">
+      <Container>
+        <SectionHeader
+          headline="Everything your team needs to ship"
+          subheadline="Kanban boards, docs, timelines, and reports — all synced in real time."
+        />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              variants={cardVariants}
+              className="bg-canvas-white border border-hairline rounded-[16px] p-8 shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+            >
+              <feature.icon
+                size={24}
+                className="text-primary mb-4"
+                strokeWidth={1.5}
+              />
+              <h3 className="text-[18px] font-semibold leading-[1.35] text-ink">
+                {feature.title}
+              </h3>
+              <p className="mt-3 text-[15px] font-normal leading-[1.55] text-ink-secondary">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </Container>
+    </section>
+  );
+}
