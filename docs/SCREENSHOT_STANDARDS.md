@@ -72,16 +72,14 @@ Use an image viewer that supports:
 
 Recommended tools: Pixelmator Pro, Figma (side-by-side frames), or `diff` CLI tools.
 
-## Automated Capture (Future)
-
-Once `scripts/capture.ts` is implemented, the command will be:
+## Automated Capture
 
 ```bash
-npx tsx scripts/capture.ts \
-  --url http://localhost:3000 \
-  --output experiments/linear/screenshots/generated.png \
-  --width 1440 \
-  --full-page
+# Capture all experiments
+npx tsx scripts/capture-screenshots.ts
+
+# Capture a single experiment
+npx tsx scripts/cli.ts capture stripe
 ```
 
 ## Quality Checks

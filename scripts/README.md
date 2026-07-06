@@ -1,4 +1,4 @@
-# Scripts — Design Fidelity Benchmark v2.0
+# Scripts — Design Fidelity Benchmark v0.1.0
 
 Reproducible benchmarking infrastructure for AI-generated landing pages.
 
@@ -24,7 +24,7 @@ npm run dashboard
 ```
 scripts/
 ├── cli.ts                    # Unified CLI entry point
-├── benchmark.ts              # Legacy CLI (lock, run, verify)
+├── benchmark.ts              # Integrity commands (lock, verify)
 ├── capture-screenshots.ts    # Playwright screenshot capture
 ├── token-audit.ts            # DESIGN.md vs implementation token comparison
 ├── prompt-audit.ts           # Shared file hash integrity verification
@@ -41,8 +41,6 @@ scripts/
 │   ├── html.ts               # Shared CSS, table/badge helpers
 │   └── integrity.ts          # SHA256 hash computation/verification
 ├── manifest.json             # Locked SHA256 hashes of shared files
-├── validate.cjs              # Legacy validation script (v1)
-├── capture-all.cjs           # Legacy capture script (v1)
 └── README.md                 # This file
 ```
 

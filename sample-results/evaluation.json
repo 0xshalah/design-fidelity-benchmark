@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-07-06T09:30:33.607Z",
+  "experiments": [
+    {
+      "experiment": "airbnb",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.663Z"
+    },
+    {
+      "experiment": "apple",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.675Z"
+    },
+    {
+      "experiment": "arc",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.680Z"
+    },
+    {
+      "experiment": "github",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.688Z"
+    },
+    {
+      "experiment": "linear",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.694Z"
+    },
+    {
+      "experiment": "notion",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.700Z"
+    },
+    {
+      "experiment": "raycast",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:23.707Z"
+    },
+    {
+      "experiment": "stripe",
+      "pixelDifference": 40.08,
+      "ssim": 0.8663,
+      "overallVisualScore": 75.95,
+      "mse": 3234.27,
+      "psnr": 13.03,
+      "width": 2880,
+      "height": 7026,
+      "hasReference": true,
+      "timestamp": "2026-07-06T09:30:23.713Z"
+    },
+    {
+      "experiment": "supabase",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:33.596Z"
+    },
+    {
+      "experiment": "vercel",
+      "pixelDifference": null,
+      "ssim": null,
+      "overallVisualScore": null,
+      "mse": null,
+      "psnr": null,
+      "width": null,
+      "height": null,
+      "hasReference": false,
+      "timestamp": "2026-07-06T09:30:33.601Z"
+    }
+  ]
+}

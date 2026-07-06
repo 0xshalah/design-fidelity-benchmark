@@ -1,6 +1,6 @@
 {
   "name": "design-fidelity-benchmark",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Reproducible AI design fidelity benchmark framework",
   "scripts": {
@@ -10,12 +10,15 @@
     "token-audit": "npx tsx scripts/cli.ts token-audit",
     "prompt-audit": "npx tsx scripts/cli.ts prompt-audit",
     "dashboard": "npx tsx scripts/cli.ts dashboard",
-    "capture": "npx tsx scripts/cli.ts capture"
+    "capture": "npx tsx scripts/cli.ts capture",
+    "validate": "node scripts/validate.cjs",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "pngjs": "^7.0.0",
     "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0",
     "tsx": "^4.23.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.10"
   }
 }

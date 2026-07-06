@@ -59,7 +59,7 @@ Average of all categories, weighted equally. This is the final benchmark score.
 ```json
 {
   "experiment": "linear",
-  "model": "gpt-4o",
+  "model": "UNKNOWN",
   "timestamp": "2026-07-06T12:00:00Z",
   "scores": {
     "typography": 8,

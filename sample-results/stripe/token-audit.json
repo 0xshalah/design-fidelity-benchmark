@@ -1,0 +1,623 @@
+{
+  "experiment": "stripe",
+  "timestamp": "2026-07-06T10:11:21.649Z",
+  "totalTokens": 68,
+  "passed": 15,
+  "warnings": 0,
+  "failed": 53,
+  "overallStatus": "FAIL",
+  "checks": [
+    {
+      "category": "color",
+      "token": "colors",
+      "designValue": "#003770",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "color",
+      "token": "primary",
+      "designValue": "#533afd",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "primary-deep",
+      "designValue": "#4434d4",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "primary-press",
+      "designValue": "#2e2b8c",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "primary-soft",
+      "designValue": "#665efd",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "primary-bg-subdued-hover",
+      "designValue": "#b9b9f9",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "brand-dark-900",
+      "designValue": "#1c1e54",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "ink",
+      "designValue": "#0d253d",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "ink-secondary",
+      "designValue": "#273951",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "ink-mute",
+      "designValue": "#64748d",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "color",
+      "token": "ink-mute-2",
+      "designValue": "#61718a",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "color",
+      "token": "on-primary",
+      "designValue": "#ffffff",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "canvas",
+      "designValue": "#ffffff",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "canvas-soft",
+      "designValue": "#f6f9fc",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "canvas-cream",
+      "designValue": "#f5e9d4",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "hairline",
+      "designValue": "#e3e8ee",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "hairline-input",
+      "designValue": "#a8c3de",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "color",
+      "token": "ruby",
+      "designValue": "#ea2261",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "magenta",
+      "designValue": "#f96bee",
+      "tailwindFound": false,
+      "cssFound": true,
+      "status": "PASS",
+      "message": "Found in CSS"
+    },
+    {
+      "category": "color",
+      "token": "lemon",
+      "designValue": "#9b6829",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "color",
+      "token": "shadow-blue",
+      "designValue": "#003770",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "typography fontFamily",
+      "designValue": "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "typography fontSize",
+      "designValue": "10px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "spacing",
+      "designValue": "64px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "xxs",
+      "designValue": "2px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "xs",
+      "designValue": "4px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "sm",
+      "designValue": "8px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "md",
+      "designValue": "12px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "lg",
+      "designValue": "16px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "xl",
+      "designValue": "24px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "xxl",
+      "designValue": "32px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "huge",
+      "designValue": "64px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-rounded",
+      "designValue": "9999px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-xs",
+      "designValue": "4px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-sm",
+      "designValue": "6px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-md",
+      "designValue": "8px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-lg",
+      "designValue": "12px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-xl",
+      "designValue": "16px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "spacing",
+      "token": "rounded-pill",
+      "designValue": "9999px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.display-xxl}`",
+      "designValue": "56px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.display-xl}`",
+      "designValue": "48px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.display-lg}`",
+      "designValue": "32px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.display-md}`",
+      "designValue": "26px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.heading-lg}`",
+      "designValue": "22px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.heading-md}`",
+      "designValue": "20px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.heading-sm}`",
+      "designValue": "18px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.body-lg}`",
+      "designValue": "16px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.body-md}`",
+      "designValue": "15px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.body-tabular}`",
+      "designValue": "14px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.button-md}`",
+      "designValue": "16px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.button-sm}`",
+      "designValue": "14px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.caption}`",
+      "designValue": "13px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.micro}`",
+      "designValue": "11px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "typography",
+      "token": "`{typography.micro-cap}`",
+      "designValue": "10px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "0",
+      "designValue": "Flat",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "1",
+      "designValue": "`box-shadow: rgba(0,55,112,0.08) 0 1px 3px`",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "2",
+      "designValue": "`box-shadow: rgba(0,55,112,0.08) 0 8px 24px, rgba(0,55,112,0.04) 0 2px 6px`",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "3",
+      "designValue": "Gradient mesh backdrop",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.xs}`",
+      "designValue": "4px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.sm}`",
+      "designValue": "6px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.md}`",
+      "designValue": "8px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.lg}`",
+      "designValue": "12px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.xl}`",
+      "designValue": "16px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "`{rounded.pill}`",
+      "designValue": "9999px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "Wide",
+      "designValue": "≥ 1440px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "Desktop",
+      "designValue": "1024–1440px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "Tablet",
+      "designValue": "768–1023px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    },
+    {
+      "category": "other",
+      "token": "Mobile",
+      "designValue": "< 768px",
+      "tailwindFound": false,
+      "cssFound": false,
+      "status": "FAIL",
+      "message": "Not found in Tailwind config or CSS variables"
+    }
+  ]
+}

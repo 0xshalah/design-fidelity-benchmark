@@ -62,13 +62,13 @@ export async function evaluateExperiment(
     // No reference — can't compute visual fidelity
     const result: EvaluationResult = {
       experiment: name,
-      pixelDifference: 100,
-      ssim: 0,
-      overallVisualScore: 0,
-      mse: 0,
-      psnr: 0,
-      width: 0,
-      height: 0,
+      pixelDifference: null,
+      ssim: null,
+      overallVisualScore: null,
+      mse: null,
+      psnr: null,
+      width: null,
+      height: null,
       hasReference: false,
       timestamp,
     };

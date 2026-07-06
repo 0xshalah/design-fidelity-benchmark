@@ -17,10 +17,10 @@ function tokenizeYaml(yaml: string): Record<string, unknown> {
   let current: Record<string, unknown> = result;
 
   for (const line of lines) {
-    const trimmed = line.trimEnd();
+    const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
 
-    const indent = line.length - trimmed.length;
+    const indent = line.length - line.trimStart().length;
     const colonIdx = trimmed.indexOf(":");
 
     if (colonIdx === -1) continue;

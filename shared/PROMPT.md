@@ -9,7 +9,7 @@ You are building a landing page for "Flowboard" — a collaborative project work
 
 Read these files carefully before writing any code:
 
-1. PRODUCT.md — Understand the product, audience, and brand voice.
+1. PRD.md — Understand the product, audience, and brand voice.
 2. COPY.md — Use this exact copy. Do not change a single word.
 3. TECH_STACK.md — Use this exact tech stack. No deviations.
 4. COMPONENT_TREE.md — Implement this exact component hierarchy. Section order, nesting, and names must match.
@@ -24,7 +24,7 @@ Requirements:
 - Use lucide-react for icons and framer-motion for animations.
 - No external UI libraries. No CSS modules. Tailwind CSS only.
 - The page must be a single scrollable viewport with anchor links for navigation.
-- All components in separate files under components/.
+- Each section in its own file under sections/. UI primitives under components/ui/.
 - Export metadata from layout.tsx with title "Flowboard — Plan less. Do more."
 
 Do not add any extra sections, features, or content beyond what is specified.

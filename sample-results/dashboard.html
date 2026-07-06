@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Fidelity Benchmark — Dashboard</title>
+  <style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-alt: #1c2330;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #2f81f7;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  h1 { font-size: 28px; font-weight: 700; margin: 32px 0 8px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; color: var(--text); }
+  h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; color: var(--text-muted); }
+  p { color: var(--text-muted); margin-bottom: 12px; }
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    margin-bottom: 32px;
+  }
+  .header h1 { margin: 0; }
+  .header .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .score-display {
+    font-size: 36px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { color: var(--text-muted); font-size: 14px; }
+  .metric-value { font-family: var(--mono); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  th:hover { color: var(--accent); }
+  td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:hover { background: var(--surface-alt); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-green { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-amber { background: rgba(210,153,34,0.15); color: var(--amber); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-red { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .badge-muted { background: rgba(139,148,158,0.15); color: var(--text-muted); border: 1px solid var(--border); }
+  img.screenshot {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .image-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .image-grid .full { grid-column: 1 / -1; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .footer { border-top: 1px solid var(--border); padding: 24px 0; margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 13px; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 9999px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="header">
+      <h1>Design Fidelity Benchmark — Dashboard</h1>
+      <div class="subtitle">Generated 2026-07-06T09:30:39.014Z · v2.0</div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 32px">
+      <div class="card">
+        <div class="card-title">Experiments</div>
+        <div class="score-display">10</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Build & Lint</div>
+        <div class="score-display" style="color:var(--green)">10/10</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Token Fidelity</div>
+        <div class="score-display" style="color:var(--amber)">1/10</div>
+      </div>
+    </div>
+
+    <h2>Leaderboard</h2>
+    <table id="leaderboard">
+      <thead>
+        <tr>
+          <th data-sort>Experiment</th>
+          <th data-sort>Build</th>
+          <th data-sort>Lint</th>
+          <th data-sort>Visual Score</th>
+          <th data-sort>SSIM</th>
+          <th data-sort>Pixel Diff</th>
+          <th data-sort>Token Fidelity</th>
+          <th data-sort>Prompt Integrity</th>
+          <th data-sort>Model</th>
+          <th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+        <td><a href="airbnb/report.html">Airbnb</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">6/34</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="airbnb/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="apple/report.html">Apple</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/49</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="apple/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="arc/report.html">Arc</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/51</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="arc/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="github/report.html">Github</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--green)">0/0</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="github/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="linear/report.html">Linear</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">10/26</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="linear/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="notion/report.html">Notion</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/42</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="notion/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="raycast/report.html">Raycast</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/56</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="raycast/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="stripe/report.html">Stripe</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--amber)">76.0</td>
+        <td class="metric-value">0.8663</td>
+        <td class="metric-value">40.1%</td>
+        <td class="metric-value" style="color:var(--red)">0/41</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="stripe/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="supabase/report.html">Supabase</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/38</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="supabase/report.html">View →</a></td>
+      </tr>
+<tr>
+        <td><a href="vercel/report.html">Vercel</a></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td class="metric-value" style="color:var(--text-muted)">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value">N/A</td>
+        <td class="metric-value" style="color:var(--red)">0/31</td>
+        <td><span class="badge badge-green">PASS</span></td>
+        <td><code>UNKNOWN</code></td>
+        <td><a href="vercel/report.html">View →</a></td>
+      </tr>
+      </tbody>
+    </table>
+    
+    <script>
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const table = th.closest('table');
+          const tbody = table.querySelector('tbody');
+          const idx = Array.from(th.parentNode.children).indexOf(th);
+          const dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+          th.dataset.dir = dir;
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort((a, b) => {
+            let av = a.children[idx].innerText.trim().replace('%','').replace('N/A','-1');
+            let bv = b.children[idx].innerText.trim().replace('%','').replace('N/A','-1');
+            const an = parseFloat(av); const bn = parseFloat(bv);
+            if (!isNaN(an) && !isNaN(bn)) return dir === 'asc' ? an - bn : bn - an;
+            return dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+          });
+          rows.forEach(r => tbody.appendChild(r));
+        });
+      });
+    </script>
+  
+
+    <div class="footer">
+      Design Fidelity Benchmark v2.0 — Click column headers to sort.
+      &nbsp;|&nbsp;
+      <a href="leaderboard.md">Markdown Leaderboard</a>
+      &nbsp;|&nbsp;
+      <a href="comparison.md">Comparison Report</a>
+      &nbsp;|&nbsp;
+      <a href="final-audit.md">Final Audit</a>
+    </div>
+  
+  </div>
+</body>
+</html>

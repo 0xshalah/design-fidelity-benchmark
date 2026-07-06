@@ -1,0 +1,12 @@
+{
+  "experiment": "stripe",
+  "pixelDifference": 40.08,
+  "ssim": 0.8663,
+  "overallVisualScore": 75.95,
+  "mse": 3234.27,
+  "psnr": 13.03,
+  "width": 2880,
+  "height": 7026,
+  "hasReference": true,
+  "timestamp": "2026-07-06T09:30:23.713Z"
+}

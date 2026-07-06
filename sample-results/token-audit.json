@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-07-06T10:11:21.665Z",
+  "experiments": [
+    {
+      "experiment": "airbnb",
+      "totalTokens": 66,
+      "passed": 37,
+      "warnings": 0,
+      "failed": 29,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "apple",
+      "totalTokens": 76,
+      "passed": 22,
+      "warnings": 0,
+      "failed": 54,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "arc",
+      "totalTokens": 81,
+      "passed": 13,
+      "warnings": 0,
+      "failed": 68,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "github",
+      "totalTokens": 36,
+      "passed": 27,
+      "warnings": 0,
+      "failed": 9,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "linear",
+      "totalTokens": 26,
+      "passed": 10,
+      "warnings": 2,
+      "failed": 14,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "notion",
+      "totalTokens": 89,
+      "passed": 15,
+      "warnings": 0,
+      "failed": 74,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "raycast",
+      "totalTokens": 84,
+      "passed": 13,
+      "warnings": 0,
+      "failed": 71,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "stripe",
+      "totalTokens": 68,
+      "passed": 15,
+      "warnings": 0,
+      "failed": 53,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "supabase",
+      "totalTokens": 72,
+      "passed": 17,
+      "warnings": 0,
+      "failed": 55,
+      "overallStatus": "FAIL"
+    },
+    {
+      "experiment": "vercel",
+      "totalTokens": 82,
+      "passed": 26,
+      "warnings": 0,
+      "failed": 56,
+      "overallStatus": "FAIL"
+    }
+  ]
+}

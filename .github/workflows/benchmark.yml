@@ -4,13 +4,14 @@
 #
 # This workflow runs the complete benchmark pipeline:
 #   1. Install dependencies (root + all experiments)
-#   2. Build and lint all 10 experiments
-#   3. Capture screenshots (Playwright + headless Chromium)
-#   4. Evaluate visual fidelity (pixel-diff + SSIM)
-#   5. Audit token fidelity (DESIGN.md vs implementation)
-#   6. Audit prompt integrity (shared file hashes)
-#   7. Generate per-experiment reports + global dashboard
-#   8. Upload all results as a downloadable artifact
+#   2. Run unit tests (SHA256, parsers, SSIM, pixel-diff, integrity)
+#   3. Build and lint all 10 experiments
+#   4. Capture screenshots (Playwright + headless Chromium)
+#   5. Evaluate visual fidelity (pixel-diff + SSIM)
+#   6. Audit token fidelity (DESIGN.md vs implementation)
+#   7. Audit prompt integrity (shared file hashes)
+#   8. Generate per-experiment reports + global dashboard
+#   9. Upload all results as a downloadable artifact
 #
 # Triggers:
 #   - push to main/master
@@ -60,7 +61,11 @@ jobs:
       - name: Install root dependencies
         run: npm ci
 
-      # ── 4. Install Playwright browsers ───────────────────────────────
+      # ── 4. Run unit tests ────────────────────────────────────────────
+      - name: Run unit tests
+        run: npm test
+
+      # ── 5. Install Playwright browsers ───────────────────────────────
       - name: Install Playwright browsers
         run: |
           npx playwright install chromium --with-deps

@@ -75,6 +75,29 @@ async function parseDesignMd(filePath: string): Promise<DesignToken[]> {
   const content = await readFile(filePath, "utf-8");
   const tokens: DesignToken[] = [];
 
+  // Try YAML frontmatter parsing via provider system
+  if (content.startsWith("---")) {
+    try {
+      const { loadDesignSpec } = await import("../providers");
+      const { dirname } = await import("path");
+      const { spec } = await loadDesignSpec(dirname(filePath), "DESIGN.md");
+
+      for (const [name, entry] of Object.entries(spec.colors)) {
+        const hex = extractHex(entry.hex);
+        if (hex) tokens.push({ category: "color", name, value: hex });
+      }
+      for (const [name, entry] of Object.entries(spec.typography)) {
+        if (entry.font) tokens.push({ category: "typography", name: `${name} fontFamily`, value: entry.font });
+        if (entry.size) tokens.push({ category: "typography", name: `${name} fontSize`, value: entry.size });
+      }
+      for (const [name, entry] of Object.entries(spec.spacing)) {
+        tokens.push({ category: "spacing", name, value: entry.value });
+      }
+    } catch {
+      // Fall through to markdown table parsing
+    }
+  }
+
   // Split into sections by ## headings
   const sections = content.split(/^##\s+/m);
 
@@ -300,7 +323,7 @@ function checkColorToken(
     if (value.startsWith("var(") && hex) {
       const varName = value.match(/var\(([\w-]+)\)/);
       if (varName) {
-        const cssVal = cssVars.get("--" + varName[1].toLowerCase());
+        const cssVal = cssVars.get(varName[1].toLowerCase());
         if (cssVal && normalizeHex(cssVal) === hex) {
           twFound = true;
           break;

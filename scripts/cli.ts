@@ -232,7 +232,7 @@ async function cmdVerify(target: string): Promise<void> {
 
 function showHelp(): void {
   console.log(`
-\x1b[1mDesign Fidelity Benchmark v2.0 — CLI\x1b[0m
+\x1b[1mDesign Fidelity Benchmark v0.1.0 — CLI\x1b[0m
 
 Usage:
   npm run benchmark [experiment|all]    Full pipeline

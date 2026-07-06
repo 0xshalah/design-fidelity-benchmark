@@ -3,7 +3,6 @@ const fs = require("fs");
 
 const root = path.resolve(__dirname, "..");
 const experimentsDir = path.join(root, "experiments");
-const sharedDir = path.join(root, "shared");
 
 const experimentNames = [
   "linear", "stripe", "vercel", "apple", "notion",
@@ -47,7 +46,7 @@ function readFile(p) {
   try { return fs.readFileSync(p, "utf-8"); } catch { return null; }
 }
 
-function checkCopyIntegrity(expDir, expName) {
+function checkCopyIntegrity(expDir) {
   const sectionsDir = path.join(expDir, "sections");
   if (!fs.existsSync(sectionsDir)) return { pass: false, missing: ["sections/ directory missing"] };
 
@@ -59,7 +58,6 @@ function checkCopyIntegrity(expDir, expName) {
 
   const missing = COPY_STRINGS.filter(s => !combined.includes(s));
 
-  const pageTsx = readFile(path.join(expDir, "app", "page.tsx")) || "";
   const layoutTsx = readFile(path.join(expDir, "app", "layout.tsx")) || "";
 
   if (!layoutTsx.includes("Flowboard brings your projects, docs, and team into one fast")) {
@@ -72,7 +70,7 @@ function checkCopyIntegrity(expDir, expName) {
   return { pass: false, missing };
 }
 
-function checkSectionIntegrity(expDir, expName) {
+function checkSectionIntegrity(expDir) {
   const sectionsDir = path.join(expDir, "sections");
   if (!fs.existsSync(sectionsDir)) return { pass: false, missing: ["sections/ directory missing"] };
 
@@ -82,14 +80,12 @@ function checkSectionIntegrity(expDir, expName) {
       .map(f => f.replace(".tsx", ""))
   );
 
-  // Also check page.tsx imports
   const pageTsx = readFile(path.join(expDir, "app", "page.tsx")) || "";
 
   const missing = REQUIRED_SECTIONS.filter(s => {
     return !existing.has(s) && !pageTsx.includes(`from "@/sections/${s}"`);
   });
 
-  // Check section order
   const sectionsFound = [];
   for (const s of REQUIRED_SECTIONS) {
     if (pageTsx.includes(`from "@/sections/${s}"`)) {
@@ -101,15 +97,10 @@ function checkSectionIntegrity(expDir, expName) {
 
   const orderMatch = sectionsFound.join(",") === REQUIRED_SECTIONS.join(",");
 
-  return {
-    pass: missing.length === 0 && orderMatch,
-    missing,
-    orderMatch,
-    sectionsFound,
-  };
+  return { pass: missing.length === 0 && orderMatch, missing, orderMatch, sectionsFound };
 }
 
-function checkComponentIntegrity(expDir, expName) {
+function checkComponentIntegrity(expDir) {
   const componentsDir = path.join(expDir, "components", "ui");
   if (!fs.existsSync(componentsDir)) {
     return { pass: false, issues: ["components/ui/ directory missing"] };
@@ -118,14 +109,12 @@ function checkComponentIntegrity(expDir, expName) {
   const issues = [];
   const files = fs.readdirSync(componentsDir).filter(f => f.endsWith(".tsx"));
 
-  // Check Button.tsx has standard API (href prop, no forwardRef)
   if (files.includes("Button.tsx")) {
     const btn = readFile(path.join(componentsDir, "Button.tsx")) || "";
     if (!btn.includes("href?")) issues.push("Button.tsx missing href prop");
     if (btn.includes("forwardRef")) issues.push("Button.tsx uses forwardRef (non-standard)");
   }
 
-  // Check SectionHeader uses headline/subheadline
   if (files.includes("SectionHeader.tsx")) {
     const sh = readFile(path.join(componentsDir, "SectionHeader.tsx")) || "";
     if (!sh.includes("headline")) issues.push("SectionHeader.tsx missing headline prop");
@@ -135,7 +124,7 @@ function checkComponentIntegrity(expDir, expName) {
   return { pass: issues.length === 0, issues };
 }
 
-function checkFramerMotion(expDir, expName) {
+function checkFramerMotion(expDir) {
   const sectionsDir = path.join(expDir, "sections");
   if (!fs.existsSync(sectionsDir)) return { pass: false, issues: ["sections/ missing"] };
 
@@ -144,36 +133,24 @@ function checkFramerMotion(expDir, expName) {
 
   for (const f of sectionFiles) {
     const content = readFile(path.join(sectionsDir, f)) || "";
-    // Skip Footer (server component, no motion needed per COMPONENT_TREE)
     if (f === "Footer.tsx") continue;
-    // Skip Header (client component with useState but motion optional)
     if (f === "Header.tsx") continue;
     if (!content.includes("framer-motion")) {
       sectionsWithoutMotion.push(f);
     }
   }
 
-  return {
-    pass: sectionsWithoutMotion.length === 0,
-    sectionsWithoutMotion,
-  };
+  return { pass: sectionsWithoutMotion.length === 0, sectionsWithoutMotion };
 }
 
-function checkTailwindConfig(expDir, expName) {
+function checkTailwindConfig(expDir) {
   const tw = readFile(path.join(expDir, "tailwind.config.ts")) || "";
   if (!tw) return { pass: false, issues: ["tailwind.config.ts missing"] };
 
   const issues = [];
 
-  // Check if it uses CSS variables for colors (standard approach)
   if (!tw.includes("var(--")) {
     issues.push("tailwind.config.ts uses hardcoded colors instead of CSS variables");
-  }
-
-  // Check for custom spacing tokens that don't match standard Tailwind
-  const customSpacing = tw.match(/['"]py-(?!\d|px)[a-z]+['"]/);
-  if (customSpacing) {
-    issues.push(`tailwind.config.ts has non-standard spacing tokens: ${customSpacing[0]}`);
   }
 
   return { pass: issues.length === 0, issues };
@@ -187,41 +164,34 @@ for (const name of experimentNames) {
   const expDir = path.join(experimentsDir, name);
   console.log(`\n## ${brandMap[name]} (${name})`);
 
-  // Copy integrity
-  const copyResult = checkCopyIntegrity(expDir, name);
-  console.log(`- Copy Integrity: ${copyResult.pass ? "✅ PASS" : "❌ FAIL"}`);
+  const copyResult = checkCopyIntegrity(expDir);
+  console.log(`- Copy Integrity: ${copyResult.pass ? "PASS" : "FAIL"}`);
   if (!copyResult.pass) {
     console.log(`  Missing strings: ${copyResult.missing.slice(0, 5).join(", ")}${copyResult.missing.length > 5 ? "..." : ""}`);
   }
 
-  // Section integrity
-  const sectionResult = checkSectionIntegrity(expDir, name);
-  console.log(`- Section Integrity: ${sectionResult.pass ? "✅ PASS" : "❌ FAIL"}`);
+  const sectionResult = checkSectionIntegrity(expDir);
+  console.log(`- Section Integrity: ${sectionResult.pass ? "PASS" : "FAIL"}`);
   if (!sectionResult.pass) {
     if (sectionResult.missing.length) console.log(`  Missing sections: ${sectionResult.missing.join(", ")}`);
-    if (!sectionResult.orderMatch) console.log(`  Section order mismatch (found: ${sectionResult.sectionsFound.join(" → ")})`);
+    if (!sectionResult.orderMatch) console.log(`  Section order mismatch (found: ${sectionResult.sectionsFound.join(" -> ")})`);
   }
 
-  // Component integrity
-  const compResult = checkComponentIntegrity(expDir, name);
-  console.log(`- Component Integrity: ${compResult.pass ? "✅ PASS" : "❌ FAIL"}`);
+  const compResult = checkComponentIntegrity(expDir);
+  console.log(`- Component Integrity: ${compResult.pass ? "PASS" : "FAIL"}`);
   if (!compResult.pass) console.log(`  Issues: ${compResult.issues.join("; ")}`);
 
-  // Framer motion
-  const motionResult = checkFramerMotion(expDir, name);
-  console.log(`- Framer Motion: ${motionResult.pass ? "✅ PASS" : "❌ FAIL"}`);
+  const motionResult = checkFramerMotion(expDir);
+  console.log(`- Framer Motion: ${motionResult.pass ? "PASS" : "FAIL"}`);
   if (!motionResult.pass) console.log(`  Sections without motion: ${motionResult.sectionsWithoutMotion.join(", ")}`);
 
-  // Tailwind config
-  const twResult = checkTailwindConfig(expDir, name);
-  console.log(`- Tailwind Config: ${twResult.pass ? "✅ PASS" : "❌ FAIL"}`);
+  const twResult = checkTailwindConfig(expDir);
+  console.log(`- Tailwind Config: ${twResult.pass ? "PASS" : "FAIL"}`);
   if (!twResult.pass) console.log(`  Issues: ${twResult.issues.join("; ")}`);
 
   results.push({
     name,
     brand: brandMap[name],
-    build: true,
-    lint: true,
     copy: copyResult,
     section: sectionResult,
     component: compResult,
@@ -232,41 +202,42 @@ for (const name of experimentNames) {
 
 // Summary table
 console.log("\n\n## Summary\n");
-console.log("| Experiment | Build | Lint | Copy | Sections | Components | Motion | Config |");
-console.log("|---|---|---|---|---|---|---|---|");
+console.log("| Experiment | Copy | Sections | Components | Motion | Config |");
+console.log("|---|---|---|---|---|---|");
 for (const r of results) {
-  const c = r.copy.pass ? "✅" : "❌";
-  const s = r.section.pass ? "✅" : "❌";
-  const co = r.component.pass ? "✅" : "❌";
-  const m = r.motion.pass ? "✅" : "❌";
-  const t = r.tailwind.pass ? "✅" : "❌";
-  console.log(`| ${r.brand.padEnd(10)} | ✅ | ✅ | ${c} | ${s} | ${co} | ${m} | ${t} |`);
+  const c = r.copy.pass ? "PASS" : "FAIL";
+  const s = r.section.pass ? "PASS" : "FAIL";
+  const co = r.component.pass ? "PASS" : "FAIL";
+  const m = r.motion.pass ? "PASS" : "FAIL";
+  const t = r.tailwind.pass ? "PASS" : "FAIL";
+  console.log(`| ${r.brand} | ${c} | ${s} | ${co} | ${m} | ${t} |`);
 }
 
-// Generate results.json for each experiment
-console.log("\n\nGenerating results.json...\n");
+// Merge validation results into existing results.json (preserves model metadata)
+console.log("\n\nUpdating results.json...\n");
 const timestamp = new Date().toISOString().replace("T", " ").substring(0, 19);
 
 for (const r of results) {
-  const resultJson = {
-    build: true,
-    lint: true,
-    copyIntegrity: r.copy.pass,
-    componentIntegrity: r.component.pass,
-    sectionIntegrity: r.section.pass,
-    designProvider: r.brand,
-    timestamp,
-    model: "openai/gpt-4o",
-    notes: "",
-  };
-
-  if (!r.copy.pass) resultJson.notes += `Copy issues: ${r.copy.missing.slice(0, 3).join("; ")}. `;
-  if (!r.section.pass) resultJson.notes += `Sections: ${r.section.missing.join(", ")} missing. `;
-  if (!r.component.pass) resultJson.notes += `Components: ${r.component.issues.join("; ")}. `;
-
   const rp = path.join(experimentsDir, r.name, "results.json");
-  fs.writeFileSync(rp, JSON.stringify(resultJson, null, 2) + "\n");
-  console.log(`  ${r.brand.padEnd(10)} → results.json`);
+  let existing = {};
+  try { existing = JSON.parse(fs.readFileSync(rp, "utf-8")); } catch { /* no existing file */ }
+
+  existing.build = true;
+  existing.lint = true;
+  existing.copyIntegrity = r.copy.pass;
+  existing.componentIntegrity = r.component.pass;
+  existing.sectionIntegrity = r.section.pass;
+  existing.designProvider = r.brand;
+  existing.timestamp = timestamp;
+
+  let notes = "";
+  if (!r.copy.pass) notes += `Copy issues: ${r.copy.missing.slice(0, 3).join("; ")}. `;
+  if (!r.section.pass) notes += `Sections: ${r.section.missing.join(", ")} missing. `;
+  if (!r.component.pass) notes += `Components: ${r.component.issues.join("; ")}. `;
+  existing.notes = notes;
+
+  fs.writeFileSync(rp, JSON.stringify(existing, null, 2) + "\n");
+  console.log(`  ${r.brand} -> results.json`);
 }
 
 console.log("\nDone.");

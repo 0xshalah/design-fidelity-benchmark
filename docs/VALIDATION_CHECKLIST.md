@@ -28,16 +28,16 @@ Complete these steps **after** the AI generates the code and the project compile
 - [ ] `app/layout.tsx` exists and exports metadata
 - [ ] `app/page.tsx` exists and composes all sections
 - [ ] `app/globals.css` exists and has Tailwind directives
-- [ ] `components/Header.tsx` exists
-- [ ] `components/Hero.tsx` exists
-- [ ] `components/Features.tsx` exists
-- [ ] `components/FeatureCard.tsx` exists
-- [ ] `components/Testimonials.tsx` exists
-- [ ] `components/TestimonialCard.tsx` exists
-- [ ] `components/Pricing.tsx` exists
-- [ ] `components/PricingCard.tsx` exists
-- [ ] `components/CtaSection.tsx` exists
-- [ ] `components/Footer.tsx` exists
+- [ ] `sections/Header.tsx` exists
+- [ ] `sections/Hero.tsx` exists
+- [ ] `sections/Features.tsx` exists
+- [ ] `sections/Testimonials.tsx` exists
+- [ ] `sections/Pricing.tsx` exists
+- [ ] `sections/CtaSection.tsx` exists
+- [ ] `sections/Footer.tsx` exists
+- [ ] `components/ui/Button.tsx` exists
+- [ ] `components/ui/Container.tsx` exists
+- [ ] `components/ui/SectionHeader.tsx` exists
 
 ### Content Check
 

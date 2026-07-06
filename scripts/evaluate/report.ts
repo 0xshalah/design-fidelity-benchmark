@@ -26,14 +26,14 @@ import { resultsDir } from "../lib/experiments";
 
 export interface EvaluationResult {
   experiment: string;
-  pixelDifference: number;
-  ssim: number;
-  /** Overall visual fidelity score (0–100). Weighted: 60% SSIM + 40% pixel similarity. */
-  overallVisualScore: number;
-  mse: number;
-  psnr: number;
-  width: number;
-  height: number;
+  pixelDifference: number | null;
+  ssim: number | null;
+  /** Overall visual fidelity score (0–100). Weighted: 60% SSIM + 40% pixel similarity. Null if no reference. */
+  overallVisualScore: number | null;
+  mse: number | null;
+  psnr: number | null;
+  width: number | null;
+  height: number | null;
   hasReference: boolean;
   timestamp: string;
 }
@@ -90,25 +90,26 @@ export async function generateVisualReport(
       <p>⚠️ No <code>reference.png</code> found for this experiment. Visual comparison skipped. Add a reference screenshot to <code>experiments/${experiment}/screenshots/reference.png</code> to enable visual scoring.</p>`;
 
   // Score metrics
+  const score = result.overallVisualScore;
   const metricsSection = `
     <div class="card">
       <div class="card-title">Visual Fidelity Score</div>
-      <div class="score-display" style="color: ${scoreColor(result.overallVisualScore)}">
-        ${result.overallVisualScore.toFixed(2)}
+      <div class="score-display" style="color: ${score !== null ? scoreColor(score) : "#64748b"}">
+        ${score !== null ? score.toFixed(2) : "N/A"}
         <span style="font-size:16px;color:var(--text-muted)"> / 100</span>
       </div>
-      <div style="margin-top:8px">${scoreBadge(result.overallVisualScore)}</div>
+      <div style="margin-top:8px">${score !== null ? scoreBadge(score) : '<span class="badge badge-muted">N/A</span>'}</div>
     </div>
     <div class="card">
       <div class="card-title">Metrics</div>
       ${table(
         ["Metric", "Value", "Description"],
         [
-          ["SSIM", result.ssim.toFixed(4), "Structural similarity (1.0 = identical)"],
-          ["Pixel Difference", `${result.pixelDifference.toFixed(2)}%`, "Percentage of differing pixels"],
-          ["MSE", result.mse.toFixed(2), "Mean squared error"],
-          ["PSNR", result.psnr === Infinity ? "∞" : `${result.psnr.toFixed(2)} dB`, "Peak signal-to-noise ratio"],
-          ["Dimensions", `${result.width} × ${result.height}`, "Comparison canvas size"],
+          ["SSIM", result.ssim !== null ? result.ssim.toFixed(4) : "N/A", "Structural similarity (1.0 = identical)"],
+          ["Pixel Difference", result.pixelDifference !== null ? `${result.pixelDifference.toFixed(2)}%` : "N/A", "Percentage of differing pixels"],
+          ["MSE", result.mse !== null ? result.mse.toFixed(2) : "N/A", "Mean squared error"],
+          ["PSNR", result.psnr !== null ? (result.psnr === Infinity ? "∞" : `${result.psnr.toFixed(2)} dB`) : "N/A", "Peak signal-to-noise ratio"],
+          ["Dimensions", result.width !== null ? `${result.width} × ${result.height}` : "N/A", "Comparison canvas size"],
         ]
       )}
     </div>`;

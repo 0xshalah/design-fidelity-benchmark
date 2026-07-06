@@ -27,7 +27,7 @@ Every generated page MUST use the following technologies and conventions. No dev
 ## Code Conventions
 
 - Single `page.tsx` calling child components.
-- One component per file in `components/`.
+- One component per file. Section components in `sections/`, UI primitives in `components/ui/`.
 - Props typed with `interface`, exported.
 - No external UI library (no shadcn/ui, radix, headlessui, etc.).
 - Tailwind classes only — no CSS modules, styled-components, or Emotion.
@@ -42,15 +42,18 @@ app/
 ├── page.tsx             # Composes all sections
 ├── globals.css          # Tailwind directives + CSS variables
 
-components/
+sections/
 ├── Header.tsx
 ├── Hero.tsx
 ├── Features.tsx
-├── FeatureCard.tsx
 ├── Testimonials.tsx
-├── TestimonialCard.tsx
 ├── Pricing.tsx
-├── PricingCard.tsx
 ├── CtaSection.tsx
-└── Footer.tsx
+├── Footer.tsx
+└── LogoCloud.tsx
+
+components/ui/
+├── Button.tsx
+├── Container.tsx
+└── SectionHeader.tsx
 ```
